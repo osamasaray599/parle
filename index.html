@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E3B36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parle">
+<meta name="description" content="Parle – مساعد الترجمة الفورية عربي ⇄ فرنسي">
+<title>Parle – مساعد الترجمة الفورية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<div id="banner" class="banner" hidden role="alert"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6.5h9.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.2v-3.2H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"></path>
+        <path d="M17.5 9.5h1.5a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-.5v2.5L15 18.5"></path>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Parle</h1>
+      <p>مساعد الترجمة الفورية</p>
+    </div>
+  </div>
+  <button id="btnSettings" class="icon-btn" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3.1"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.1a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+    </svg>
+  </button>
+</header>
+
+<main>
+
+  <div class="modes" role="group" aria-label="اتجاه الترجمة">
+    <button class="mode active" data-mode="ar" aria-pressed="true">
+      <span class="mode-main">أتكلم عربي</span>
+      <span class="mode-arrow">←</span>
+      <span class="mode-sub">فرنسي</span>
+    </button>
+    <button class="mode" data-mode="fr" aria-pressed="false">
+      <span class="mode-main">العميل بيتكلم فرنسي</span>
+      <span class="mode-arrow">←</span>
+      <span class="mode-sub">عربي</span>
+    </button>
+  </div>
+
+  <section class="stage" aria-label="الاستماع">
+    <button id="btnMic" class="mic locked" aria-label="الصوت اللايف — لسه محتاج تفعيل">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="2.4" width="6" height="11" rx="3"></rect>
+        <path d="M5.6 11a6.4 6.4 0 0 0 12.8 0"></path>
+        <path d="M12 17.4V21"></path>
+      </svg>
+      <span id="micLabel">ابدأ الاستماع</span>
+      <span class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+      </span>
+    </button>
+    <p id="micNote" class="mic-note">الصوت اللايف محتاج مفتاح OpenAI مدفوع. لحد ما توافق، Parle بيترجم بالكتابة.</p>
+    <div class="controls" aria-label="تحكم الاستماع">
+      <button class="ctrl" id="btnPause" disabled>إيقاف مؤقت</button>
+      <button class="ctrl" id="btnResume" disabled>استكمال</button>
+      <button class="ctrl" id="btnStop" disabled>إنهاء</button>
+    </div>
+  </section>
+
+  <section class="turn" aria-label="الدور الحالي">
+    <div class="block">
+      <h2><span class="num">١</span> اللي قلته</h2>
+      <p id="srcText" class="text src empty">لسه مفيش كلام</p>
+      <div class="block-tools">
+        <button class="mini" id="btnCopySrc" disabled>نسخ</button>
+        <button class="mini" id="btnSpeakSrc" disabled>اسمع الأصل</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2><span class="num">٢</span> الترجمة</h2>
+      <p id="dstText" class="text dst empty">هتظهر هنا أول ما تترجم</p>
+      <div id="chips" class="chips"></div>
+      <div class="block-tools">
+        <button class="mini" id="btnCopyDst" disabled>نسخ الترجمة</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2><span class="num">٣</span> الصوت</h2>
+      <div class="audio-row">
+        <button id="btnPlay" class="play" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+          اسمع الترجمة
+        </button>
+        <label class="rate-wrap" for="rate">السرعة
+          <input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="1">
+          <output id="rateVal" for="rate">1.0×</output>
+        </label>
+      </div>
+      <p id="voiceNote" class="voice-note">الصوت: صوت الجهاز</p>
+    </div>
+  </section>
+
+  <section class="composer" aria-label="الكتابة">
+    <label for="input">اكتب بدل ما تتكلم</label>
+    <textarea id="input" rows="2" placeholder="مثال: الشقة مساحتها ١٢٠ متر، الدور الثالث، والدفعة الأولى ٤٥٠ ألف فرنك"></textarea>
+    <div class="composer-row">
+      <button id="btnTranslate" class="primary">ترجم</button>
+      <button id="btnClear" class="ghost">مسح</button>
+    </div>
+  </section>
+
+  <section id="replies" class="replies" hidden aria-label="اقتراح رد"></section>
+
+  <section class="history" aria-label="المحادثة">
+    <div class="hist-head">
+      <h2>المحادثة</h2>
+      <div class="hist-tools">
+        <button class="mini" id="btnCopyAll">نسخ الكل</button>
+        <button class="mini danger" id="btnClearAll">مسح المحادثة</button>
+      </div>
+    </div>
+    <div id="turns" class="turns"></div>
+    <p id="turnsEmpty" class="empty-note">مفيش محادثة لسه.</p>
+  </section>
+
+</main>
+
+<footer>
+  <span id="ver">Parle</span>
+</footer>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">الإعدادات</h2>
+      <button class="icon-btn" id="btnCloseSheet" aria-label="قفل">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="kv"><span>المحرك</span><b id="engineState">—</b></div>
+      <div class="kv"><span>الصوت اللايف</span><b id="liveState">—</b></div>
+      <div class="kv"><span>الصوت</span><b id="voiceState">صوت الجهاز</b></div>
+      <div class="kv"><span>النسخة</span><b id="verState">—</b></div>
+      <p class="sheet-note" id="engineNote"></p>
+      <button class="ghost wide" id="btnCheck">اختبر المحرك دلوقتي</button>
+      <button class="ghost wide danger" id="btnClearAll2">مسح المحادثة</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
