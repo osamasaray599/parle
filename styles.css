@@ -167,7 +167,8 @@ main { padding: 14px 14px 0; display: flex; flex-direction: column; gap: 14px; m
 .mic.locked { background: #DCD8CE; color: #6C7A75; box-shadow: none; }
 .mic .lock-badge {
   position: absolute;
-  bottom: 14px;
+  top: 14px;
+  right: 16px;
   display: grid;
   place-items: center;
   width: 24px; height: 24px;

@@ -10,7 +10,7 @@
    إنها لايف وهي مش لايف.
    ========================================================= */
 
-const BUILD = 'v1.0.2';
+const BUILD = 'v1.0.3';
 const BUILD_DATE = '2026-12-23';
 const PROXY = 'https://script.google.com/macros/s/AKfycbwhAVrpC5hGrrKgtbGhG7oSsQjY8jIibtGP6VZTBenHXDrKT4lQQKIE8FOrpdyVI0Lz3w/exec';
 
@@ -922,7 +922,7 @@ function init() {
   setMode(state.settings.mode || 'ar');
   $('rate').value = state.settings.rate || 1;
   $('rateVal').textContent = Number(state.settings.rate || 1).toFixed(1) + '×';
-  showTurn(null);
+  showTurn(state.turns.length ? state.turns[state.turns.length - 1] : null);
   renderTurns();
 
   document.querySelectorAll('.mode').forEach((btn) => {
