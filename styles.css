@@ -19,6 +19,9 @@
   --tap: 48px;
 }
 
+/* The hidden attribute must win over any display rule below. */
+[hidden] { display: none !important; }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {

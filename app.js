@@ -10,7 +10,7 @@
    إنها لايف وهي مش لايف.
    ========================================================= */
 
-const BUILD = 'v1.0.1';
+const BUILD = 'v1.0.2';
 const BUILD_DATE = '2026-12-23';
 const PROXY = 'https://script.google.com/macros/s/AKfycbwhAVrpC5hGrrKgtbGhG7oSsQjY8jIibtGP6VZTBenHXDrKT4lQQKIE8FOrpdyVI0Lz3w/exec';
 
