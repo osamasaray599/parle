@@ -10,7 +10,7 @@
    إنها لايف وهي مش لايف.
    ========================================================= */
 
-const BUILD = 'v1.0.0';
+const BUILD = 'v1.0.1';
 const BUILD_DATE = '2026-12-23';
 const PROXY = 'https://script.google.com/macros/s/AKfycbwhAVrpC5hGrrKgtbGhG7oSsQjY8jIibtGP6VZTBenHXDrKT4lQQKIE8FOrpdyVI0Lz3w/exec';
 
@@ -202,6 +202,11 @@ const FRENCH_TERMS = [
   { find: /\bchambres? à coucher\b/gi, replace: 'chambre' },
   { find: /\bun visite\b/gi, replace: 'une visite' },
   { find: /\bdes visite\b/gi, replace: 'des visites' },
+  { find: /\bcette superficie\b/gi, replace: 'la superficie' },
+  { find: /\bfrancs?\s+(FCFA|CFA)\b/gi, replace: 'FCFA' },
+  { find: /\bpremi[èe]re mensualit[ée]\b/gi, replace: 'premier versement' },
+  { find: /\bmensualit[ée] initiale\b/gi, replace: 'premier versement' },
+  { find: /\bpremier paiement\b/gi, replace: 'premier versement' },
   { find: /\bcette appartement\b/gi, replace: 'cet appartement' },
   { find: /\bce appartement\b/gi, replace: 'cet appartement' },
   { find: /\bcette immeuble\b/gi, replace: 'cet immeuble' },
@@ -588,6 +593,9 @@ function showTurn(turn) {
   ['btnCopySrc', 'btnCopyDst', 'btnPlay', 'btnSpeakSrc'].forEach((id) => { $(id).disabled = false; });
   const chips = [];
   if (turn.provider === 'machine') chips.push({ label: 'ترجمة آلية بدون ضبط الأسلوب', warn: true });
+  if (turn.numbers && turn.numbers.length) {
+    chips.push({ label: 'الأرقام: ' + turn.numbers.map((v) => v.toLocaleString('en-US')).join(' · '), quiet: true });
+  }
   if (turn.to === 'fr') chips.push({ label: 'صيغة رسمية (vous)', quiet: false });
   if (turn.missing && turn.missing.length) chips.push({ label: 'راجع الأرقام', warn: true });
   else if (turn.checked) chips.push({ label: 'الأرقام سليمة' });
@@ -650,6 +658,7 @@ async function doTranslate() {
     else dst = polishArabic(dst);
 
     const missing = missingNumbers(raw, dst, to);
+    const numbers = numbersIn(raw, from).map((n) => n.total).filter((v, i, arr) => v >= 10 && arr.indexOf(v) === i);
     const ms = Math.round(performance.now() - started);
     const turn = {
       id: 't' + now(),
@@ -662,6 +671,7 @@ async function doTranslate() {
       model: result.model || '',
       cached: !!result.cached,
       missing,
+      numbers,
       checked: true,
       ms
     };

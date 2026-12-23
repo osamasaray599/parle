@@ -4,8 +4,8 @@
    the shell, claims new clients immediately, and tells the page when the
    build changed so the page can reload once. */
 
-const VERSION = 'parle-v1.0.0';
-const SHELL = ['./', './index.html', './styles.css?v=1', './app.js?v=1', './manifest.webmanifest', './icon-192.png'];
+const VERSION = 'parle-v1.0.1';
+const SHELL = ['./', './index.html', './styles.css?v=2', './app.js?v=2', './manifest.webmanifest', './icon-192.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
